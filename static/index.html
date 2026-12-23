@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Команда — доска задач</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/board.js"></script>
+</head>
+<body>
+  <header><strong>Команда</strong><span>Доска учебных проектов</span><span id="connection" role="status">Подключение…</span></header>
+  <div class="layout">
+    <aside aria-label="Настройки доски">
+      <label for="project">Проект</label><select id="project"></select>
+      <button id="new-project" class="secondary">Новый проект</button>
+      <label for="actor">Вы действуете как</label><select id="actor"></select>
+      <p class="hint">Учебный режим. Участника можно сменить в каждой вкладке.</p>
+    </aside>
+    <main>
+      <p class="breadcrumb">Проекты / <span id="project-name"></span></p>
+      <div class="heading"><h1>Рабочая доска</h1><button id="new-task">+ Новая задача</button></div>
+      <div class="filters">
+        <input id="search" type="search" aria-label="Поиск задач" placeholder="Поиск задач">
+        <select id="filter-member" aria-label="Фильтр по исполнителю"></select>
+        <select id="filter-priority" aria-label="Фильтр по приоритету">
+          <option value="">Любой приоритет</option><option value="high">Высокий</option><option value="normal">Обычный</option>
+        </select>
+      </div>
+      <p id="notice" role="status"></p><div id="board" class="board"></div>
+    </main>
+  </div>
+  <dialog id="task-dialog">
+    <form id="task-form">
+      <div class="heading"><h2 id="task-heading">Новая задача</h2><button class="secondary" type="button" id="close-task" aria-label="Закрыть">×</button></div>
+      <label>Название<input name="title" required maxlength="100"></label>
+      <label>Описание<textarea name="description" rows="3" maxlength="2000"></textarea></label>
+      <div class="fields">
+        <label>Статус<select name="status"><option value="todo">К выполнению</option><option value="doing">В работе</option><option value="done">Готово</option></select></label>
+        <label>Исполнитель<select name="assignee"></select></label>
+        <label>Приоритет<select name="priority"><option value="normal">Обычный</option><option value="high">Высокий</option></select></label>
+      </div>
+      <p id="task-error" role="alert"></p>
+      <button id="save-task">Сохранить</button>
+      <section id="history-block"><h3>История изменений</h3><ul id="history"></ul></section>
+    </form>
+  </dialog>
+  <dialog id="project-dialog">
+    <form id="project-form">
+      <h2>Новый проект</h2><label>Название<input name="name" required maxlength="80"></label>
+      <p id="project-error" role="alert"></p>
+      <button>Создать</button> <button class="secondary" type="button" id="close-project">Отмена</button>
+    </form>
+  </dialog>
+</body>
+</html>

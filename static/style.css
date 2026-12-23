@@ -1,0 +1,45 @@
+* { box-sizing: border-box }
+body { margin: 0; color: #242927; background: #f7f8f6; font: 15px/1.5 system-ui, sans-serif }
+header { display: flex; align-items: center; gap: 22px; background: #233a33; color: white; padding: 14px 28px }
+header strong { font-size: 19px }
+header span { color: #d3e2d9 }
+#connection { margin-left: auto; font-size: 13px }
+.layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: calc(100vh - 57px) }
+aside { padding: 28px 20px; background: #fff; border-right: 1px solid #dfe4df }
+aside select, aside button { width: 100%; margin-bottom: 14px }
+label { display: block; font-weight: 600 }
+label input, label textarea, label select { margin-block: 4px 12px; width: 100% }
+.hint, .breadcrumb, .card small { color: #515c55; font-size: 13px }
+main { padding: 28px clamp(18px, 4vw, 58px); width: 100%; max-width: 1440px }
+.heading { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+h1 { margin: 0 0 10px; font-size: 31px }
+h2 { margin: 0 0 12px }
+button, input, select, textarea { font: inherit; border: 1px solid #acb7ae; border-radius: 4px; padding: 8px 11px; background: #fff; color: inherit }
+button { cursor: pointer; color: white; background: #325f4a; border-color: #325f4a; font-weight: 600 }
+button:hover { filter: brightness(.92) }
+button:disabled { opacity: .6; cursor: wait }
+button.secondary { background: white; color: #28372f; border-color: #acb7ae }
+:focus-visible { outline: 2px solid #234f94; outline-offset: 3px }
+.filters, .fields { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 14px }
+.fields label { flex: 1 1 130px }
+.board { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px }
+.column { background: #edf0ec; border: 1px solid #dce4dc; border-radius: 5px; padding: 12px; min-height: 340px }
+.column h2 { font-size: 15px; display: flex; justify-content: space-between }
+.card { display: block; text-align: left; width: 100%; color: #242927; background: white; border: 1px solid #cdd7cf; margin-bottom: 9px; padding: 12px; overflow-wrap: anywhere }
+.card small { display: block; margin-top: 6px; font-weight: 400 }
+dialog { width: min(660px, calc(100% - 24px)); border: 1px solid #adbaae; border-radius: 6px; padding: 24px; color: inherit }
+dialog::backdrop { background: #18251e75 }
+#history { padding: 0; list-style: none }
+#history li { border-top: 1px solid #e1e6e1; padding-block: 7px; overflow-wrap: anywhere }
+#history small { display: block; color: #515c55 }
+#task-error, #project-error, #notice { color: #983b27 }
+@media (max-width: 760px) {
+  header { gap: 9px; padding-inline: 14px }
+  header > span:first-of-type { display: none }
+  .layout { grid-template-columns: 1fr }
+  aside { border-right: 0; border-bottom: 1px solid #dfe4df; padding: 13px 18px }
+  main { padding-block: 14px }
+  .board { grid-template-columns: 1fr }
+  .column { min-height: 90px }
+  h1 { font-size: 23px }
+}
