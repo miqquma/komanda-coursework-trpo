@@ -104,5 +104,3 @@ with tempfile.TemporaryDirectory() as temp:
     finally:
         process.terminate()
         process.wait(timeout=10)
-
-
